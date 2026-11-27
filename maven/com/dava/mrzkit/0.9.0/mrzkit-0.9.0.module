@@ -1,0 +1,83 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.dava",
+    "module": "mrzkit",
+    "version": "0.9.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.8.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "mrzkit-0.9.0.aar",
+          "url": "mrzkit-0.9.0.aar",
+          "size": 102991,
+          "sha512": "4b16d939d00be26c371f18ebc690431f5f28011c465371405be3fea8d902d1a328cae302d77cb1eb84a96195267598c57121ee2bd5e928baaa02f57efdd07758",
+          "sha256": "d7f905789b479efd6aac10172255ba5aabb88bcf1faae87617f249afd226caed",
+          "sha1": "959608743044683d1a852f85313cd72ffd1ca1e5",
+          "md5": "71894d31b39dd6a21b0153025521e0da"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.google.mlkit",
+          "module": "text-recognition",
+          "version": {
+            "requires": "16.0.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.4.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "mrzkit-0.9.0.aar",
+          "url": "mrzkit-0.9.0.aar",
+          "size": 102991,
+          "sha512": "4b16d939d00be26c371f18ebc690431f5f28011c465371405be3fea8d902d1a328cae302d77cb1eb84a96195267598c57121ee2bd5e928baaa02f57efdd07758",
+          "sha256": "d7f905789b479efd6aac10172255ba5aabb88bcf1faae87617f249afd226caed",
+          "sha1": "959608743044683d1a852f85313cd72ffd1ca1e5",
+          "md5": "71894d31b39dd6a21b0153025521e0da"
+        }
+      ]
+    }
+  ]
+}
