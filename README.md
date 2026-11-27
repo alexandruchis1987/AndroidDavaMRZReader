@@ -200,6 +200,8 @@ It happens at activation and then at most once an hour while the app is in use. 
 
 Open the `Example` folder in Android Studio, change `applicationId` in `app/build.gradle.kts` to the package name your serial was issued for, and put the serial in `MainActivity.kt`. The app has two buttons: scan with the camera, and choose a photo.
 
+The example reports its own crashes with Firebase Crashlytics, configured by `app/google-services.json` for the package name `com.dava.mrzkit.example`. This is part of the example only: MRZKit does not contain or need Firebase. If you change `applicationId`, replace that file with one from your own Firebase project, or remove the Firebase plugins and dependencies from the two `build.gradle.kts` files.
+
 ## Support
 
 Serials, licence questions and bug reports: open an issue in this repository or use the contact you received with your serial.

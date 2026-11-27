@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "703764791180",
+    "project_id": "davamrzreader",
+    "storage_bucket": "davamrzreader.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:703764791180:android:a15936039064d0ec3720a9",
+        "android_client_info": {
+          "package_name": "com.dava.mrzkit.example"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBigvVqzKcPkrgvd2PDftXzRRRVIWA3FpY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
