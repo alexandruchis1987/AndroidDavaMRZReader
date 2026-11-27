@@ -24,6 +24,7 @@ MRZKit contacts the licence server when it is activated and then at most once an
 | The app's package name | The serial is valid only for the apps it was issued for. |
 | An installation identifier | Counts installations against the device limit of the serial. It is a one-way hash of the app's package name and the identifier Android gives your app on this device (`ANDROID_ID`, which is different for every app signing key and is reset by a factory reset). The `ANDROID_ID` itself is never sent, and the identifier is used for nothing else. It is not an advertising identifier and it is not the same in another developer's app. |
 | SDK version and platform (`android`) | Support and compatibility. |
+| Usage counts | How many scans gave a valid reading, an invalid one or none; how many camera frames were looked at; how many valid readings there were per document format; how many scans the licence refused; how often the licence server could not be reached. These are plain numbers collected since the previous request. They contain nothing from any document and are not linked to a person. They show the licence provider where scanning or licensing fails. |
 
 As with any internet request, the server also sees the IP address the request comes from. It is not stored with the licence records.
 
@@ -31,7 +32,7 @@ The server answers with a signed licence token, which MRZKit keeps in the app's 
 
 ## What MRZKit does not do
 
-- No analytics, advertising or tracking.
+- No advertising or tracking, and no third-party analytics. The only statistics are the usage counts listed above.
 - No access to contacts, location, photos (other than an image your app hands to it) or any other user data.
 - No third-party services. The only third-party code is ML Kit's on-device text recognition.
 
@@ -41,4 +42,4 @@ MRZKit adds the `INTERNET` permission to your app, for the licence check. It doe
 
 ## Google Play Data safety
 
-MRZKit collects no data linked to the user. The installation identifier is derived from a device identifier and is sent to the licence server; whether and how you declare it depends on your own assessment (it corresponds most closely to "Device or other IDs", collected for "App functionality", not shared with third parties other than the licence provider and not used for tracking).
+MRZKit collects no data linked to the user. The installation identifier is derived from a device identifier and is sent to the licence server; whether and how you declare it depends on your own assessment (it corresponds most closely to "Device or other IDs", collected for "App functionality", not shared with third parties other than the licence provider and not used for tracking). The usage counts correspond most closely to "App interactions" under "App activity", collected for "Analytics", not linked to the user.

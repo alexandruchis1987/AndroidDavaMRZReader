@@ -4,7 +4,7 @@ Reads the machine readable zone (MRZ) of passports, ID cards and visas from a ca
 
 - Passports (TD3), ID cards (TD1, TD2), visas (MRV-A, MRV-B) and the older French ID card.
 - Check digits verified; common OCR misreads repaired only when the check digits confirm the repair.
-- Images and scan results never leave the device. The only network traffic is the licence check described under [Privacy](#privacy).
+- Images and scan results never leave the device. The only network traffic is the licence check described under [Privacy](#privacy), which also carries anonymous usage counts.
 - Android 8.0 (API 26) or later. One dependency: Google's ML Kit text recognition with its bundled model, so nothing is downloaded at first use.
 
 MRZKit is commercial software. It needs a serial number issued for your app's package name; see [LICENSE.md](LICENSE.md).
@@ -27,7 +27,7 @@ and the library to the `build.gradle.kts` of your app module:
 
 ```kotlin
 dependencies {
-    implementation("com.dava:mrzkit:0.9.0")
+    implementation("com.dava:mrzkit:0.9.2")
 }
 ```
 
@@ -193,6 +193,7 @@ The licence check sends, to the licence server only:
 - the app's package name,
 - an identifier of this installation (a hash; see [PRIVACY.md](PRIVACY.md) for how it is made),
 - the SDK version and the platform name (`android`).
+- anonymous usage counts: how many scans succeeded, failed or were refused by the licence. Numbers only, with nothing from any document.
 
 It happens at activation and then at most once an hour while the app is in use. See [PRIVACY.md](PRIVACY.md) for wording you can use in your own privacy information.
 

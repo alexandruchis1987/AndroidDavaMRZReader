@@ -29,7 +29,7 @@ android {
 }
 
 dependencies {
-    implementation("com.dava:mrzkit:0.9.0")
+    implementation("com.dava:mrzkit:0.9.2")
 
     implementation(platform("androidx.compose:compose-bom:2026.09.00"))
     implementation("androidx.compose.ui:ui")
