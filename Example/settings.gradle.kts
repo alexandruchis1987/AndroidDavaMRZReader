@@ -10,8 +10,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        // MRZKit, from this repository. In your own project use the address given in the README.
-        maven { url = uri("../maven") }
+        // MRZKit
+        maven { url = uri("https://raw.githubusercontent.com/alexandruchis1987/AndroidDavaMRZReader/main/maven") }
     }
 }
 rootProject.name = "MRZKitExample"
