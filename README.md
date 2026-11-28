@@ -203,6 +203,32 @@ Open the `Example` folder in Android Studio, change `applicationId` in `app/buil
 
 The example reports its own crashes with Firebase Crashlytics, configured by `app/google-services.json` for the package name `com.dava.mrzkit.example`. This is part of the example only: MRZKit does not contain or need Firebase. If you change `applicationId`, replace that file with one from your own Firebase project, or remove the Firebase plugins and dependencies from the two `build.gradle.kts` files.
 
+## Troubleshooting
+
+MRZKit writes to Logcat with the tag `MRZKit`.
+
+- By default it writes only problems: an activation that failed and why, a licence that expired or was revoked, a scan that was refused, a failure of text recognition or of storing the licence.
+- With the debug level it writes every step: what was sent to the licence server and what it answered, when the licence is valid until, and for every scan the image size, how much text was found, the document format and which checks failed.
+
+```kotlin
+MRZLicense.activate(this, "MRZ-XXXXX-XXXXX-XXXXX-XXXXX", MRZLogLevel.DEBUG) { error -> }
+
+// or, in a coroutine
+MRZLicense.activate(applicationContext, "MRZ-XXXXX-XXXXX-XXXXX-XXXXX", MRZLogLevel.DEBUG)
+```
+
+When something does not work, activate with `MRZLogLevel.DEBUG`, run the app from Android Studio, reproduce the problem, type `tag:MRZKit` in the filter field of Logcat, and send us those lines:
+
+```
+I  activate: MRZKit 0.9.2, android 15 (API 35, Google Pixel 8), package name com.yourcompany.app, serial …XXXXX (27 characters), installation 1c9e02ab
+I  asking the licence server: v1/activate
+I  the licence server answered HTTP 403 in 212 ms
+E  activation failed: the serial …XXXXX (27 characters) was not issued for package name com.yourcompany.app
+E  scan refused: the licence is not activated (MRZLicense.activate has not succeeded yet). Further scans are refused without another line until this changes.
+```
+
+The log never holds anything read from a document, and of the serial only the last five characters. The debug level writes several lines per scan, so use the default in the build you publish.
+
 ## Support
 
 Serials, licence questions and bug reports: open an issue in this repository or use the contact you received with your serial.
