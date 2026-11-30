@@ -27,7 +27,7 @@ and the library to the `build.gradle.kts` of your app module:
 
 ```kotlin
 dependencies {
-    implementation("com.dava:mrzkit:0.9.2")
+    implementation("com.dava:mrzkit:0.9.5")
 }
 ```
 
